@@ -48,17 +48,18 @@ class ZipArchive extends Archive
 	private $zlen = null;
 
 	/**
-	 * Running hash context for the file currently being streamed.
+	 * Running hash context for the file currently being streamed. Public: these were undeclared
+	 * dynamic properties before, which PHP treats as accessible from anywhere.
 	 * @var resource|\HashContext
 	 */
-	private $hash_ctx;
+	public $hash_ctx;
 
 	/**
 	 * CDR fields for the file currently being streamed, set by add_stream_file_header()
 	 * and finalized by complete_file_stream().
 	 * @var array
 	 */
-	private $current_file_stream;
+	public $current_file_stream;
 
 	/**
 	 * Create a new ArchiveStream_Zip object.
