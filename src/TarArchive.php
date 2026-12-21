@@ -17,13 +17,20 @@ class TarArchive extends Archive
 	public $opt = array();
 
 	/**
+	 * Size in bytes of the file currently being streamed, set by init_file_stream_transfer()
+	 * and used by complete_file_stream() to pad the last block to 512 bytes.
+	 * @var int
+	 */
+	private $file_size;
+
+	/**
 	 * Create a new TarArchive object.
 	 *
 	 * @see \Barracuda\ArchiveStream\Archive
 	 */
 	public function __construct()
 	{
-		call_user_func_array(array('parent', '__construct'), func_get_args());
+		parent::__construct(...func_get_args());
 		$this->opt['content_type'] = 'application/x-tar';
 	}
 
