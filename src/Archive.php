@@ -48,22 +48,25 @@ class Archive
 	protected $block_size = 1048576;
 
 	/**
-	 * Output stream for archive contents.
+	 * Output stream for archive contents. Public: these four were undeclared dynamic properties
+	 * before, which PHP treats as accessible from anywhere -- declaring them keeps that same
+	 * accessibility rather than guessing at stricter encapsulation that was never actually in
+	 * place (see need_headers, which external callers already set directly).
 	 * @var resource
 	 */
-	protected $output_stream;
+	public $output_stream;
 
 	/**
 	 * Filename of the resulting archive, used in the Content-Disposition header.
 	 * @var string
 	 */
-	protected $output_name;
+	public $output_name;
 
 	/**
 	 * Whether HTTP headers still need to be sent before the next write.
 	 * @var bool
 	 */
-	protected $need_headers = false;
+	public $need_headers = false;
 
 	/**
 	 * Compression method string of the file currently being streamed ("deflate" or unset/"store").
@@ -71,7 +74,7 @@ class Archive
 	 * ZipArchive::stream_file_part() to decide whether to compress.
 	 * @var string
 	 */
-	protected $meth_str;
+	public $meth_str;
 
 	/**
 	 * Create a new ArchiveStream object.

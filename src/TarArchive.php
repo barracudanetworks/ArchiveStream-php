@@ -18,10 +18,11 @@ class TarArchive extends Archive
 
 	/**
 	 * Size in bytes of the file currently being streamed, set by init_file_stream_transfer()
-	 * and used by complete_file_stream() to pad the last block to 512 bytes.
+	 * and used by complete_file_stream() to pad the last block to 512 bytes. Public: this was
+	 * an undeclared dynamic property before, which PHP treats as accessible from anywhere.
 	 * @var int
 	 */
-	private $file_size;
+	public $file_size;
 
 	/**
 	 * Create a new TarArchive object.
