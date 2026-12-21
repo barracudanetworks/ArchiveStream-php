@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-21
+### Fixed
+- PHP 8.4 deprecations: implicitly nullable parameters (`add_cdr_eof()`/`add_cdr()`),
+  undeclared dynamic properties on `Archive`/`ZipArchive`/`TarArchive`, a float-to-int
+  conversion in `Archive::int64_split()`, and use of `"parent"` as a callable string in
+  `ZipArchive`/`TarArchive` constructors.
+
 ## [1.0.4] - 2016-09-01
 ### Fixed
 - Adding a directory to ZIP file created a file instead

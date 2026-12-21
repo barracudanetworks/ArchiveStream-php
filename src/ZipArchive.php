@@ -48,6 +48,19 @@ class ZipArchive extends Archive
 	private $zlen = null;
 
 	/**
+	 * Running hash context for the file currently being streamed.
+	 * @var resource|\HashContext
+	 */
+	private $hash_ctx;
+
+	/**
+	 * CDR fields for the file currently being streamed, set by add_stream_file_header()
+	 * and finalized by complete_file_stream().
+	 * @var array
+	 */
+	private $current_file_stream;
+
+	/**
 	 * Create a new ArchiveStream_Zip object.
 	 *
 	 * @see ArchiveStream for documentation
@@ -56,7 +69,7 @@ class ZipArchive extends Archive
 	public function __construct()
 	{
 		$this->opt['content_type'] = 'application/x-zip';
-		call_user_func_array(array('parent', '__construct'), func_get_args());
+		parent::__construct(...func_get_args());
 	}
 
 	/**
@@ -403,7 +416,7 @@ class ZipArchive extends Archive
 	 * @param array $opt Options array that may contain a comment.
 	 * @return void
 	 */
-	private function add_cdr_eof(array $opt = null)
+	private function add_cdr_eof(?array $opt = null)
 	{
 		// grab comment (if specified)
 		$comment = '';
@@ -433,7 +446,7 @@ class ZipArchive extends Archive
 	 * @param array $opt Options array that may contain a comment.
 	 * @return void
 	 */
-	private function add_cdr(array $opt = null)
+	private function add_cdr(?array $opt = null)
 	{
 		foreach ($this->files as $file)
 		{

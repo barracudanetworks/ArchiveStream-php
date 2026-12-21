@@ -48,6 +48,32 @@ class Archive
 	protected $block_size = 1048576;
 
 	/**
+	 * Output stream for archive contents.
+	 * @var resource
+	 */
+	protected $output_stream;
+
+	/**
+	 * Filename of the resulting archive, used in the Content-Disposition header.
+	 * @var string
+	 */
+	protected $output_name;
+
+	/**
+	 * Whether HTTP headers still need to be sent before the next write.
+	 * @var bool
+	 */
+	protected $need_headers = false;
+
+	/**
+	 * Compression method string of the file currently being streamed ("deflate" or unset/"store").
+	 * Set by add_file()/add_directory() before init_file_stream_transfer(), read by
+	 * ZipArchive::stream_file_part() to decide whether to compress.
+	 * @var string
+	 */
+	protected $meth_str;
+
+	/**
 	 * Create a new ArchiveStream object.
 	 *
 	 * @param string   $name          The name of the resulting archive (optional).
@@ -433,7 +459,14 @@ class Archive
 		// int
 		else
 		{
-			$left  = 0xffffffff00000000;
+			// 0xffffffff00000000 as a literal exceeds PHP_INT_MAX on a 64-bit build, so PHP
+			// parses it as a float, and the bitwise AND below then silently (pre-8.1) or
+			// with a deprecation warning (8.1+) converts that float back to int, losing
+			// precision. Building the same bit pattern via a shift keeps it a native int:
+			// 0xffffffff fits in range, and left-shifting by 32 sets the same high bits
+			// (the result reads as a negative int in two's complement, which is fine --
+			// only the bit pattern matters for the mask below).
+			$left  = 0xffffffff << 32;
 			$right = 0x00000000ffffffff;
 
 			$high = ($value & $left) >>32;
